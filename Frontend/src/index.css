@@ -1,0 +1,182 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Manrope:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+@import "tailwindcss";
+
+/* Navbar Section */
+nav {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 500;
+}
+/* Hero Section */
+.Hero-section {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+}
+
+/* Intro Section */
+.intro-section {
+  font-family: "DM Sans", sans-serif;
+}
+.intro-section .intro-heading {
+  position: relative;
+  top: 20px;
+  right: 50px;
+  z-index: 1;
+  text-align: start;
+}
+
+@keyframes marqueeLeft {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee-left {
+  animation: marqueeLeft 35s linear infinite;
+}
+
+.marquee-right {
+  animation: marqueeRight 40s linear infinite;
+}
+
+.marquee-left:hover,
+.marquee-right:hover {
+  animation-play-state: paused;
+}
+
+.intro-bottom p {
+  font-size: 50px;
+  font-weight: 600;
+}
+
+/* Cta section */
+/* ============================= */
+/* CTA SECTION */
+/* ============================= */
+
+.final-cta {
+  font-family: "DM Sans", sans-serif;
+}
+
+/* ============================= */
+/* SCROLL REVEAL ANIMATION */
+/* ============================= */
+
+.final-cta .final-label,
+.final-cta .final-heading,
+.final-cta .final-description,
+.final-cta .final-actions,
+.final-cta .final-image {
+  opacity: 0;
+  transform: translateY(50px);
+
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+}
+
+/* Label */
+
+.final-cta.is-visible .final-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Heading */
+
+.final-cta.is-visible .final-heading {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.15s;
+}
+
+/* Description */
+
+.final-cta.is-visible .final-description {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.3s;
+}
+
+/* Button */
+
+.final-cta.is-visible .final-actions {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.45s;
+}
+
+/* Floating Logo */
+
+.final-cta.is-visible .final-image {
+  opacity: 1;
+
+  transform: translateY(0) rotate(3deg);
+
+  transition-delay: 0.6s;
+}
+
+/* ============================= */
+/* CENTER CREATORHUB WATERMARK */
+/* ============================= */
+
+.cta-watermark {
+  display: block;
+
+  font-size: clamp(6rem, 18vw, 18rem);
+
+  font-weight: 700;
+
+  letter-spacing: -0.08em;
+
+  color: rgba(255, 255, 255, 0.089);
+
+  white-space: nowrap;
+
+  animation: watermarkFloat 8s ease-in-out infinite;
+}
+
+/* Watermark movement */
+
+@keyframes watermarkFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+}
+
+/* ============================= */
+/* FLOATING CREATOR LOGO */
+/* ============================= */
+
+.final-cta .final-image {
+  animation: floatingCreator 5s ease-in-out infinite;
+}
+
+@keyframes floatingCreator {
+  0%,
+  100% {
+    margin-bottom: 0;
+  }
+
+  50% {
+    margin-bottom: 15px;
+  }
+}
